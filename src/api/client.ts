@@ -1,8 +1,9 @@
 /**
  * API client for Momentum Autoworks backend (port 5000).
- * Set VITE_API_BASE_URL in .env to override (e.g. for production).
+ * - In dev: defaults to `/api` so Vite proxy can forward to `http://localhost:5000`.
+ * - In prod: set VITE_API_BASE_URL (e.g. `https://your-backend.up.railway.app/api`).
  */
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const url = `${API_BASE.replace(/\/$/, '')}${path.startsWith('/') ? path : `/${path}`}`;

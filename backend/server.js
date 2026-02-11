@@ -10,14 +10,14 @@ const servicesRouter = require("./routes/services");
 const vendorsRouter = require("./routes/vendors");
 const stockInRouter = require("./routes/stockIn");
 const vendorPaymentsRouter = require("./routes/vendorPayments");
-const db = require("./data/db");
+const authRouter = require("./routes/auth");
+
+
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const corsOrigins = ["http://localhost:3000", "http://127.0.0.1:3000"];
-if (process.env.FRONTEND_URL) corsOrigins.push(process.env.FRONTEND_URL);
-app.use(cors({ origin: corsOrigins }));
+app.use(cors({ origin: ["http://localhost:3000", "http://127.0.0.1:3000"] }));
 app.use(express.json());
 
 app.use("/api/invoices", invoicesRouter);
@@ -27,14 +27,11 @@ app.use("/api/services", servicesRouter);
 app.use("/api/vendors", vendorsRouter);
 app.use("/api/stock-in", stockInRouter);
 app.use("/api/vendor-payments", vendorPaymentsRouter);
+app.use("/api/auth", authRouter);
 
-// Root and /api — so hitting the domain or /api returns something (avoids 502 from empty response)
-app.get("/", (req, res) => {
-  res.json({ message: "Momentum Autoworks API", docs: "/api/health" });
-});
-app.get("/api", (req, res) => {
-  res.json({ message: "Momentum Autoworks API", health: "/api/health" });
-});
+
+// MongoDB Connection and persistence — server starts only after DB is ready
+const db = require("./data/db");
 
 app.get("/api/health", (req, res) => {
   res.json({
@@ -49,9 +46,8 @@ mongoose
   .then(async () => {
     console.log("✅ MongoDB connected successfully");
     await db.initialize();
-    // Bind to 0.0.0.0 so Railway (and any proxy) can reach the app
-    app.listen(PORT, "0.0.0.0", () => {
-      console.log(`🚀 Backend running on port ${PORT}`);
+    app.listen(PORT, () => {
+      console.log(`🚀 Backend running at http://localhost:${PORT}`);
       console.log(`📊 Environment: ${process.env.NODE_ENV || "development"}`);
     });
   })

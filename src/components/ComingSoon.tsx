@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, React } from "react";
 import { Lock, Sparkles, Rocket, Clock } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -21,7 +21,7 @@ export function ComingSoon({ children, featureName, description, icon = "sparkle
 
       {/* Clean Glass Overlay */}
       <div className="absolute inset-0 flex items-center justify-center p-6 bg-white/5 backdrop-blur-[4px]">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-md w-full bg-white/80 backdrop-blur-xl border border-white/60 shadow-2xl rounded-3xl p-10 text-center space-y-6"
