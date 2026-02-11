@@ -1,0 +1,6 @@
+# Backend lives in backend/ — use these when deploying from repo root (monorepo).
+[build]
+buildCommand = "cd backend && npm install"
+
+[deploy]
+startCommand = "cd backend && node server.js"
