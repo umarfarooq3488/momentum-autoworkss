@@ -10,6 +10,7 @@ const servicesRouter = require("./routes/services");
 const vendorsRouter = require("./routes/vendors");
 const stockInRouter = require("./routes/stockIn");
 const vendorPaymentsRouter = require("./routes/vendorPayments");
+const db = require("./data/db");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -26,9 +27,6 @@ app.use("/api/services", servicesRouter);
 app.use("/api/vendors", vendorsRouter);
 app.use("/api/stock-in", stockInRouter);
 app.use("/api/vendor-payments", vendorPaymentsRouter);
-
-// MongoDB Connection and persistence — server starts only after DB is ready
-const db = require("./data/db");
 
 // Root and /api — so hitting the domain or /api returns something (avoids 502 from empty response)
 app.get("/", (req, res) => {
